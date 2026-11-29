@@ -2,7 +2,12 @@
 	"name": "Jamstack site",
 	"description": "A static site prerendered to HTML: a blog, portfolio, or landing page, with Markdown content edited in Sveltia CMS at /admin. The sample blog is kept or removed to fit your site. Deploys to Cloudflare, Vercel, Netlify, or GitHub Pages.",
 	"image": ".laziness/cover.png",
-	"tags": ["static", "cms", "blog", "portfolio"],
+	"tags": [
+		"static",
+		"cms",
+		"blog",
+		"portfolio"
+	],
 	"prompts": [
 		"My personal blog with an About page",
 		"A portfolio with a Projects collection I can edit in the CMS",
@@ -18,10 +23,47 @@
 				"question": "Which languages should the site have?",
 				"multiSelect": true,
 				"options": [
-					{ "label": "English only", "description": "Add more later by asking" },
-					{ "label": "Vietnamese", "description": "vi" },
-					{ "label": "Japanese", "description": "ja" },
-					{ "label": "Chinese", "description": "zh" }
+					{
+						"label": "English only",
+						"description": "Add more later by asking"
+					},
+					{
+						"label": "Spanish",
+						"description": "es"
+					},
+					{
+						"label": "French",
+						"description": "fr"
+					},
+					{
+						"label": "German",
+						"description": "de"
+					}
+				]
+			},
+			{
+				"id": "more_locales",
+				"header": "More languages",
+				"question": "Any of these as well? Type any other language under Other.",
+				"multiSelect": true,
+				"optional": true,
+				"options": [
+					{
+						"label": "Chinese",
+						"description": "zh"
+					},
+					{
+						"label": "Japanese",
+						"description": "ja"
+					},
+					{
+						"label": "Korean",
+						"description": "ko"
+					},
+					{
+						"label": "Portuguese",
+						"description": "pt"
+					}
 				]
 			},
 			{
@@ -31,6 +73,6 @@
 				"optional": true
 			}
 		],
-		"instructions": "`locales`: the site starts in English. For every other language picked or typed, add it with the add-locale skill (two-letter codes only: vi, ja, zh, ...); for \"English only\" change nothing. `repo`: when given as owner/name, set it as `backend.repo` in public/admin/config.yml and run `bun run validate:cms`; when there is no answer, leave that file as it is."
+		"instructions": "`locales` and `more_locales`: the site starts in English. For every other language picked or typed in either answer, add it with the add-locale skill (two-letter codes: es, fr, de, zh, ja, ko, pt, ...); when \"English only\" is the only answer, change nothing. `repo`: when given as owner/name, set it as `backend.repo` in public/admin/config.yml and run `bun run validate:cms`; when there is no answer, leave that file as it is."
 	}
 }
