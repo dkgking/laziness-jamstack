@@ -74,5 +74,17 @@
 			}
 		],
 		"instructions": "`locales` and `more_locales`: the site starts in English. For every other language picked or typed in either answer, add it with the add-locale skill (two-letter codes: es, fr, de, zh, ja, ko, pt, ...); when \"English only\" is the only answer, change nothing. `repo`: when given as owner/name, set it as `backend.repo` in public/admin/config.yml and run `bun run validate:cms`; when there is no answer, leave that file as it is."
+	},
+	"brief": {
+		"expand": [
+			"The template's example (its post, its author, its demo text) removed in this round with the remove-example skill; the blog kept only when the site needs one.",
+			"Every page's words in content/pages/<page>.yaml and what every page shares in content/settings/site.yaml, never written in a component.",
+			"What the owner edits in the CMS at /admin: each collection or page file with its fields, registered in content-collections.ts and public/admin/config.yml, then checked with bun run validate:cms.",
+			"Each page's title and description read from its YAML; the languages asked at setup added with the add-locale skill."
+		],
+		"gaps": [
+			"Every page's words in content/pages/<page>.yaml and editable in the CMS, even when the spec names a stack or a layout of its own.",
+			"The template's example removed with the remove-example skill."
+		]
 	}
 }
