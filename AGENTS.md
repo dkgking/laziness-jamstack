@@ -120,3 +120,8 @@ Step-by-step guides in `.claude/skills/` (also at `.agents/skills/`, the same fo
 | Sveltia CMS: fields, sign-in, editor components | `.claude/skills/sveltia-cms/SKILL.md` |
 | Client-side global state (Zustand) | `.claude/skills/zustand-store/SKILL.md` |
 | Deploy (Cloudflare, Vercel, Netlify, GitHub Pages) | `.claude/skills/deploy/SKILL.md` |
+| Review React code for speed (waterfalls, bundle size, re-renders) | `.claude/skills/vercel-react-best-practices/SKILL.md` |
+| Shape components (compound components, variants, context) | `.claude/skills/vercel-composition-patterns/SKILL.md` |
+| Review the UI (accessibility, forms, focus, motion) | `.claude/skills/web-design-guidelines/SKILL.md` |
+
+The three Vercel guides above are general advice: this project's rules (`.claude/rules/`) and its own guides win where they differ. The rules that do not fit this project were taken out of the copy (hand-written `memo` under the React Compiler, Next.js-only APIs, and server code, since none runs after the build: its `NOTICE.md` lists them). Never add a library a rule names (SWR, `better-all`, `lru-cache`) when the project has none.
