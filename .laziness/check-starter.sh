@@ -1,7 +1,8 @@
 #!/bin/sh
 # Fails while the template's starter page is still in the project: any file
 # that holds the starter marker, outside docs (*.md), tools, and build output.
-# Run by `bun run verify`; Studio runs the same search when the agent ends.
+# The project's AGENTS.md says when to run it; Studio runs the same search
+# when the agent ends.
 set -eu
 
 marker="laziness:starter"
