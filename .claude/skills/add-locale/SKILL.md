@@ -22,7 +22,8 @@ The default locale (`en`) has no URL prefix and its catalog is the Lingui source
 4. **Content folders**: while the site was English only, posts sat at `content/posts/<slug>.md`. Move them into the default locale's folder, then add the translations:
    ```bash
    mkdir -p content/posts/en content/posts/vi
-   git mv content/posts/*.md content/posts/en/ 2>/dev/null || mv content/posts/*.md content/posts/en/
+   # Posts: only when there are any.
+   ls content/posts/*.md >/dev/null 2>&1 && { git mv content/posts/*.md content/posts/en/ 2>/dev/null || mv content/posts/*.md content/posts/en/; }
    ```
    For each slug add `content/posts/vi/<slug>.md`: copy the `en` file, translate `title`, `summary` and the body, keep `date`, `author`, `cover` and `draft` identical. A missing translation falls back to `en`.
 
@@ -32,7 +33,7 @@ The default locale (`en`) has no URL prefix and its catalog is the Lingui source
    mv content/pages/*.yaml content/pages/en/
    mv content/settings/*.yaml content/settings/en/
    ```
-   Text pages move like posts: `content/text-pages/*.md` into `content/text-pages/en/`, with a `vi` copy of each under the same file name.
+   Text pages move like posts, when there are any: `content/text-pages/*.md` into `content/text-pages/en/`, with a `vi` copy of each under the same file name.
 
    For each file add its `vi` copy (`content/pages/vi/home.yaml`, `content/settings/vi/site.yaml`): the same keys, every text translated, paths such as a nav item's `to` kept as they are. A missing file falls back to `en`.
 5. **CMS** (`public/admin/config.yml`): add the i18n block after `logo`, and mark the translated collection and its fields:

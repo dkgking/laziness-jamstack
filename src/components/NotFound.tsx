@@ -1,4 +1,5 @@
 import { useLingui } from "@lingui/react";
+import { buttonClass } from "#/components/ui";
 import { AppLayout } from "#/layouts/AppLayout";
 import { LocalizedLink } from "#/libs/i18n";
 
@@ -8,14 +9,11 @@ export function NotFound() {
 	return (
 		<AppLayout>
 			<div className="flex flex-1 flex-col items-center justify-center py-24 text-center">
-				<h1 className="text-4xl font-bold">{i18n._("Page not found")}</h1>
-				<p className="mt-2 text-slate-600">
+				<h1 className="text-4xl">{i18n._("Page not found")}</h1>
+				<p className="mt-2 text-subtle">
 					{i18n._("The page you are looking for does not exist.")}
 				</p>
-				<LocalizedLink
-					to="/"
-					className="mt-8 rounded-lg bg-slate-900 px-5 py-3 font-medium text-white hover:bg-slate-700"
-				>
+				<LocalizedLink to="/" className={`mt-8 ${buttonClass("strong")}`}>
 					{i18n._("Back to home")}
 				</LocalizedLink>
 			</div>

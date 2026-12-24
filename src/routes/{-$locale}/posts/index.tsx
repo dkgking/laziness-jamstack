@@ -32,8 +32,8 @@ function PostsPage() {
 	return (
 		<AppLayout>
 			<div className="w-full">
-				<h1 className="text-4xl font-bold">{page.title}</h1>
-				{page.intro && <p className="mt-3 text-slate-600">{page.intro}</p>}
+				<h1 className="text-4xl">{page.title}</h1>
+				{page.intro && <p className="mt-3 text-subtle">{page.intro}</p>}
 				<div className="mt-8">
 					<PostList posts={posts} />
 				</div>

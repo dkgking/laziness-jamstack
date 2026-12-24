@@ -1,77 +1,145 @@
-
 @import "tailwindcss";
 
-* {
-  box-sizing: border-box;
+/*
+ * The site's tokens: change the look here, not in single components.
+ * Every colour has a light and a dark value; dark follows the system.
+ * Use them as Tailwind classes: bg-background, text-foreground, bg-card,
+ * bg-muted, text-subtle, border-border (lines), border-field-border
+ * (form fields: 3:1 against the page), bg-primary with
+ * text-primary-foreground (the one main action on a screen),
+ * text-primary-strong (links), text-danger (errors).
+ */
+@theme {
+	--color-background: #f4f4f2;
+	--color-foreground: #121312;
+	--color-card: #ffffff;
+	--color-muted: #ebebe8;
+	--color-subtle: #5f5f5c;
+	--color-border: #dcdcd8;
+	--color-field-border: #8a8a86;
+	--color-primary: #c4f5c0;
+	--color-primary-foreground: #0b1a0c;
+	--color-primary-strong: #1d7a35;
+	--color-danger: #b3261e;
+
+	--font-sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
+	--font-mono: ui-monospace, "SF Mono", Menlo, monospace;
+
+	--radius-card: 1.25rem;
+	--radius-field: 0.75rem;
 }
 
-html,
-body,
-#app {
-  min-height: 100%;
+@media (prefers-color-scheme: dark) {
+	:root {
+		--color-background: #070907;
+		--color-foreground: #e9e9e7;
+		--color-card: #1b1b1b;
+		--color-muted: #262626;
+		--color-subtle: #959595;
+		--color-border: #2a2a2a;
+		--color-field-border: #6b6b6b;
+		--color-primary-strong: #c4f5c0;
+		--color-danger: #ff8a7a;
+	}
 }
 
-body {
-  margin: 0;
+@layer base {
+	:root {
+		color-scheme: light dark;
+	}
+
+	body {
+		margin: 0;
+		background: var(--color-background);
+		color: var(--color-foreground);
+		font-family: var(--font-sans);
+		-webkit-font-smoothing: antialiased;
+	}
+
+	h1,
+	h2,
+	h3 {
+		font-weight: 500;
+		letter-spacing: -0.02em;
+		text-wrap: balance;
+	}
+
+	:focus-visible {
+		outline: 2px solid var(--color-primary-strong);
+		outline-offset: 2px;
+	}
+
+	/* One field style for every form. */
+	input:not([type="checkbox"], [type="radio"], [type="range"], [type="file"]),
+	select,
+	textarea {
+		border: 1px solid var(--color-field-border);
+		border-radius: var(--radius-field);
+		background: var(--color-card);
+		color: inherit;
+		font: inherit;
+		padding: 0.625rem 0.875rem;
+	}
 }
 
-
-/* Minimal styles for Markdown rendered from content/posts */
+/* Markdown rendered from content (posts, text pages), on the tokens above. */
 .post-content > * + * {
-  margin-top: 1em;
+	margin-top: 1em;
 }
 .post-content h2 {
-  font-size: 1.5rem;
-  font-weight: 700;
+	font-size: 1.5rem;
+	margin-top: 1.75em;
 }
 .post-content h3 {
-  font-size: 1.25rem;
-  font-weight: 600;
+	font-size: 1.25rem;
+	margin-top: 1.5em;
 }
 .post-content a {
-  color: var(--color-blue-600);
-  text-decoration: underline;
+	color: var(--color-primary-strong);
+	text-decoration: underline;
+	text-underline-offset: 0.2em;
 }
 .post-content ul {
-  list-style: disc;
-  padding-left: 1.5em;
+	list-style: disc;
+	padding-left: 1.5em;
 }
 .post-content ol {
-  list-style: decimal;
-  padding-left: 1.5em;
+	list-style: decimal;
+	padding-left: 1.5em;
 }
 .post-content code {
-  background: var(--color-slate-100);
-  border-radius: 0.25rem;
-  padding: 0.1em 0.3em;
-  font-size: 0.9em;
+	background: var(--color-muted);
+	border-radius: 0.375rem;
+	padding: 0.1em 0.35em;
+	font-family: var(--font-mono);
+	font-size: 0.9em;
 }
 .post-content pre {
-  background: var(--color-slate-900);
-  color: var(--color-slate-100);
-  border-radius: 0.5rem;
-  padding: 1rem;
-  overflow-x: auto;
+	background: var(--color-card);
+	border: 1px solid var(--color-border);
+	border-radius: var(--radius-field);
+	padding: 1rem;
+	overflow-x: auto;
 }
 .post-content pre code {
-  background: none;
-  padding: 0;
+	background: none;
+	padding: 0;
 }
 .post-content blockquote {
-  border-left: 4px solid var(--color-slate-300);
-  padding-left: 1em;
-  color: var(--color-slate-600);
+	border-left: 3px solid var(--color-border);
+	padding-left: 1em;
+	color: var(--color-subtle);
 }
 .post-content img {
-  max-width: 100%;
-  border-radius: 0.5rem;
+	max-width: 100%;
+	border-radius: var(--radius-field);
 }
 .post-content .video-embed {
-  width: 100%;
+	width: 100%;
 }
 .post-content .video-embed iframe {
-  width: 100%;
-  height: 100%;
-  border: 0;
-  border-radius: 0.5rem;
+	width: 100%;
+	height: 100%;
+	border: 0;
+	border-radius: var(--radius-field);
 }

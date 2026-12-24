@@ -8,12 +8,15 @@ A static, multilingual-ready content site: **TanStack Start** prerendered to HTM
 bun install
 bun dev            # http://localhost:3000
 bun run build      # static site in dist/client
+bun run verify     # the starter check, types, lint, catalogs, CMS config, tests, build
 ```
 
 ## Content
 
+The site starts with one starter page, which the first round replaces with the site's own home page, and a blog with no post yet.
+
 - Posts: `content/posts/<slug>.md` (front matter: `title`, `summary`, `date`, `author`, `cover`, `draft`).
-- Authors: `content/authors/<slug>.yaml`.
+- Authors: `content/authors/<slug>.yaml` (a post needs its author first).
 - A paragraph holding only `{{< youtube id="…" >}}` becomes a video embed.
 - Edit in the CMS at `/admin/` (set `backend.repo` in `public/admin/config.yml`; sign in with a GitHub token), or edit the files.
 

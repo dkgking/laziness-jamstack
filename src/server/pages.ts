@@ -1,5 +1,5 @@
 import { createServerFn } from "@tanstack/react-start";
-import { allHomePages, allPostsPages, allSites } from "content-collections";
+import { allPostsPages, allSites } from "content-collections";
 import { z } from "zod";
 import type { Locale } from "#/libs/locales";
 import { inLocale, localeSchema } from "./locale";
@@ -27,13 +27,6 @@ export const getSite = createServerFn({ method: "GET" })
 	.validator(input)
 	.handler(({ data }) =>
 		pageIn(allSites, data.locale, "content/settings/site.yaml"),
-	);
-
-export const getHomePage = createServerFn({ method: "GET" })
-	.middleware(staticMiddleware)
-	.validator(input)
-	.handler(({ data }) =>
-		pageIn(allHomePages, data.locale, "content/pages/home.yaml"),
 	);
 
 export const getPostsPage = createServerFn({ method: "GET" })

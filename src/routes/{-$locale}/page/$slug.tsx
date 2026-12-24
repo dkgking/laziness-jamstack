@@ -34,8 +34,8 @@ function TextPage() {
 	return (
 		<AppLayout>
 			<article className="w-full" lang={page.locale}>
-				<h1 className="text-4xl font-bold">{page.title}</h1>
-				<p className="mt-2 text-sm text-slate-500">
+				<h1 className="text-4xl">{page.title}</h1>
+				<p className="mt-2 text-sm text-subtle">
 					{i18n._("Updated {date}", {
 						date: formatDate(i18n.locale, page.updated),
 					})}

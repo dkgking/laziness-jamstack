@@ -21,11 +21,9 @@ export interface RewriteRule {
 	readonly rest?: boolean;
 }
 
-export const rewriteRules: readonly RewriteRule[] = [
-	// Text pages (content/text-pages) are routed at /page/<slug>; these two are shown at the top level.
-	{ route: "page/privacy", paths: { en: "privacy" } },
-	{ route: "page/terms", paths: { en: "terms" } },
-];
+// A text page (content/text-pages) is routed at /page/<slug>; one shown at
+// the top level is a rule here: { route: "page/privacy", paths: { en: "privacy" } }.
+export const rewriteRules: readonly RewriteRule[] = [];
 
 const localeCodes: ReadonlySet<string> = new Set(
 	locales.map(({ code }) => code),

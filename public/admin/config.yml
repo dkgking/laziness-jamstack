@@ -35,29 +35,6 @@ collections:
     editor:
       preview: false
     files:
-      - name: "home"
-        label: "Home"
-        file: "content/pages/home.yaml"
-        fields:
-          - label: "Hero"
-            name: "hero"
-            widget: "object"
-            fields:
-              - { label: "Title", name: "title", widget: "string" }
-              - { label: "Text", name: "text", widget: "text", required: false }
-          - label: "Latest posts"
-            name: "latest"
-            widget: "object"
-            fields:
-              - { label: "Title", name: "title", widget: "string" }
-              - { label: "Link label", name: "link", widget: "string" }
-          - label: "Authors"
-            name: "authors"
-            widget: "object"
-            fields:
-              - { label: "Title", name: "title", widget: "string" }
-          - { label: "Search title", name: "seo_title", widget: "string", required: false, hint: "Shown by search engines and link previews in place of the title" }
-          - { label: "Search description", name: "seo_description", widget: "text", required: false, hint: "One or two sentences for search results and link previews" }
       - name: "posts"
         label: "Posts"
         file: "content/pages/posts.yaml"
@@ -156,7 +133,7 @@ collections:
         display_fields: ["name"]
       - { label: "Cover", name: "cover", widget: "image", required: false }
       - { label: "Draft", name: "draft", widget: "boolean", default: false }
-      - { label: "Featured", name: "featured", widget: "boolean", default: false, hint: "Listed first on the home page" }
+      - { label: "Featured", name: "featured", widget: "boolean", default: false, hint: "Listed first on a page that shows a few of the latest posts" }
       - { label: "Search title", name: "seo_title", widget: "string", required: false, hint: "Shown by search engines and link previews in place of the title" }
       - { label: "Search description", name: "seo_description", widget: "text", required: false, hint: "In place of the summary, for search results and link previews" }
       - { label: "Share picture", name: "og_image", widget: "image", required: false, hint: "In place of the cover, for link previews" }

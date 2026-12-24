@@ -1,142 +1,90 @@
+// laziness:starter — the template's starter page. Replace this whole file
+// with the site's own home page in the first round (see AGENTS.md).
+import type { MessageDescriptor } from "@lingui/core";
+import { msg } from "@lingui/core/macro";
 import { useLingui } from "@lingui/react";
 import { createFileRoute } from "@tanstack/react-router";
-import { PostList } from "#/components/PostList";
+import { LazinessMark } from "#/components/LazinessMark";
+import { Card } from "#/components/ui";
 import { AppLayout } from "#/layouts/AppLayout";
-import { LocalizedLink } from "#/libs/i18n";
 import { canonicalLink, seo } from "#/libs/seo";
 import { siteOf } from "#/libs/site-match";
-import { listAuthors } from "#/server/authors";
-import { getHomePage } from "#/server/pages";
-import { listPosts } from "#/server/posts";
 
-const LATEST_POSTS = 3;
+const description = msg({
+	id: "Write in the bar under the preview: what the site is and who reads it. I build every page it needs, and this page goes.",
+});
+
+const usualPages: { label: MessageDescriptor; path: string }[] = [
+	{ label: msg({ id: "Home" }), path: "/" },
+	{ label: msg({ id: "About" }), path: "/about" },
+	{ label: msg({ id: "Blog" }), path: "/posts" },
+	{ label: msg({ id: "A post" }), path: "/posts/…" },
+	{ label: msg({ id: "Contact" }), path: "/contact" },
+	{ label: msg({ id: "Not found" }), path: "404" },
+];
 
 export const Route = createFileRoute("/{-$locale}/")({
-	loader: async ({ context }) => {
-		const [page, posts, authors] = await Promise.all([
-			getHomePage({ data: { locale: context.locale } }),
-			listPosts({ data: { locale: context.locale } }),
-			listAuthors(),
-		]);
-		// Featured posts first, each group newest first.
-		const latest = [
-			...posts.filter((post) => post.featured),
-			...posts.filter((post) => !post.featured),
-		].slice(0, LATEST_POSTS);
-		return { page, latest, authors };
-	},
-	head: ({ match, matches, loaderData }) => {
+	head: ({ match, matches }) => {
 		const site = siteOf(matches);
 		return {
 			meta: seo({
-				title: loaderData?.page.seo_title ?? loaderData?.page.hero.title ?? "",
-				description:
-					loaderData?.page.seo_description ??
-					loaderData?.page.hero.text ??
-					site?.description,
-				image: site?.image,
+				title: site?.name ?? "",
+				description: match.context.i18n._(description),
 				path: match.pathname,
 			}),
 			links: [canonicalLink(match.context.locale, "/")],
 		};
 	},
-	component: Home,
+	component: Starter,
 });
 
-function Home() {
-	const { page, latest, authors } = Route.useLoaderData();
+function Starter() {
+	const { i18n } = useLingui();
 
 	return (
 		<AppLayout>
-			<div className="w-full">
-				<section className="py-12">
-					<h1 className="text-5xl font-bold tracking-tight">
-						{page.hero.title}
-					</h1>
-					{page.hero.text && (
-						<p className="mt-4 max-w-2xl text-lg text-slate-600">
-							{page.hero.text}
-						</p>
-					)}
-				</section>
+			<section
+				data-starter="laziness:starter"
+				className="mx-auto w-full max-w-2xl py-12 text-center"
+			>
+				<div className="mx-auto grid size-14 place-items-center rounded-2xl bg-primary text-primary-foreground">
+					<LazinessMark className="size-8" />
+				</div>
+				<h1 className="mt-7 text-4xl leading-tight sm:text-5xl">
+					{i18n._("Your site starts here.")}{" "}
+					<span className="text-subtle">
+						{i18n._("Tell me what it is for.")}
+					</span>
+				</h1>
+				<p className="mx-auto mt-5 max-w-xl text-lg text-subtle">
+					{i18n._(description)}
+				</p>
 
-				<section>
-					<div className="mb-6 flex items-baseline justify-between gap-4">
-						<h2 className="text-2xl font-bold">{page.latest.title}</h2>
-						<LocalizedLink
-							to="/posts"
-							className="text-sm text-slate-500 hover:text-slate-700"
-						>
-							{page.latest.link}
-							{" →"}
-						</LocalizedLink>
-					</div>
-					<PostList posts={latest} />
-				</section>
-
-				{authors.length > 0 && (
-					<section className="mt-12">
-						<h2 className="mb-6 text-2xl font-bold">{page.authors.title}</h2>
-						<ul className="grid gap-4 sm:grid-cols-2">
-							{authors.map((author) => (
-								<li
-									key={author.slug}
-									className="flex gap-4 rounded-lg border border-slate-200 p-4"
-								>
-									{author.avatar && (
-										<img
-											src={author.avatar}
-											alt={author.name}
-											className="h-14 w-14 shrink-0 rounded-full object-cover"
-										/>
-									)}
-									<div>
-										<h3 className="font-semibold">{author.name}</h3>
-										{author.bio && (
-											<p className="mt-1 text-sm text-slate-600">
-												{author.bio}
-											</p>
-										)}
-										<AuthorLinks author={author} />
-									</div>
-								</li>
-							))}
-						</ul>
-					</section>
-				)}
-			</div>
+				<Card className="mt-12 text-left">
+					<h2 className="text-base">{i18n._("Pages a content site gets")}</h2>
+					<p className="mt-1 text-sm text-subtle">
+						{i18n._(
+							"Your request decides the final list; these are the usual ones.",
+						)}
+					</p>
+					<ul className="mt-4 grid gap-2 sm:grid-cols-2">
+						{usualPages.map((page) => (
+							<li
+								key={page.path}
+								className="flex items-center justify-between gap-3 rounded-field border border-border bg-background px-3.5 py-2.5 text-sm"
+							>
+								<span>{i18n._(page.label)}</span>
+								<code className="font-mono text-xs text-subtle">
+									{page.path}
+								</code>
+							</li>
+						))}
+					</ul>
+					<p className="mt-5 border-t border-border pt-4 font-mono text-xs text-subtle">
+						{i18n._("Jamstack site · posts in Markdown, a CMS")}
+					</p>
+				</Card>
+			</section>
 		</AppLayout>
-	);
-}
-
-function AuthorLinks({
-	author,
-}: {
-	author: Awaited<ReturnType<typeof listAuthors>>[number];
-}) {
-	const { i18n } = useLingui();
-	const links = [
-		author.email && { href: `mailto:${author.email}`, label: i18n._("Email") },
-		author.github && { href: author.github, label: "GitHub" },
-		author.twitter && { href: author.twitter, label: "Twitter" },
-		author.website && { href: author.website, label: i18n._("Website") },
-	].filter((link) => !!link);
-
-	if (links.length === 0) return null;
-
-	return (
-		<div className="mt-2 flex gap-3 text-sm text-blue-600">
-			{links.map((link) => (
-				<a
-					key={link.href}
-					href={link.href}
-					target={link.href.startsWith("mailto:") ? undefined : "_blank"}
-					rel="noreferrer"
-					className="hover:underline"
-				>
-					{link.label}
-				</a>
-			))}
-		</div>
 	);
 }

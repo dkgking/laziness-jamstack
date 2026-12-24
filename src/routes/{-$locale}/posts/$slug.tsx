@@ -60,14 +60,14 @@ function PostPage() {
 			<article className="w-full" lang={post.locale}>
 				<LocalizedLink
 					to="/posts"
-					className="text-sm text-slate-500 hover:text-slate-700"
+					className="text-sm text-subtle hover:text-foreground"
 				>
 					{"← "}
 					{i18n._("All posts")}
 				</LocalizedLink>
 
-				<h1 className="mt-4 text-4xl font-bold">{post.title}</h1>
-				<p className="mt-2 text-sm text-slate-500">
+				<h1 className="mt-4 text-4xl">{post.title}</h1>
+				<p className="mt-2 text-sm text-subtle">
 					{formatDate(i18n.locale, post.date)}
 					{" · "}
 					{post.author.name}
@@ -78,15 +78,15 @@ function PostPage() {
 				</p>
 
 				{post.cover && (
-					<img src={post.cover} alt="" className="mt-6 w-full rounded-lg" />
+					<img src={post.cover} alt="" className="mt-6 w-full rounded-card" />
 				)}
 
 				{post.headings.length >= MIN_HEADINGS_FOR_CONTENTS && (
 					<nav
 						aria-label={i18n._("On this page")}
-						className="mt-6 rounded-lg border border-slate-200 p-4 text-sm"
+						className="mt-6 rounded-card border border-border bg-card p-5 text-sm"
 					>
-						<p className="font-semibold">{i18n._("On this page")}</p>
+						<p className="font-medium">{i18n._("On this page")}</p>
 						<ul className="mt-2 flex flex-col gap-1">
 							{post.headings.map((heading) => (
 								<li
@@ -95,7 +95,7 @@ function PostPage() {
 								>
 									<a
 										href={`#${heading.id}`}
-										className="text-slate-600 hover:text-slate-900"
+										className="text-subtle hover:text-foreground"
 									>
 										{heading.text}
 									</a>
@@ -115,12 +115,12 @@ function PostPage() {
 				{(post.older || post.newer) && (
 					<nav
 						aria-label={i18n._("More posts")}
-						className="mt-12 flex flex-wrap justify-between gap-4 border-t border-slate-200 pt-6 text-sm"
+						className="mt-12 flex flex-wrap justify-between gap-4 border-t border-border pt-6 text-sm"
 					>
 						{post.older ? (
 							<LocalizedLink
 								to={`/posts/${post.older.slug}`}
-								className="text-slate-600 hover:text-slate-900"
+								className="text-subtle hover:text-foreground"
 							>
 								{"← "}
 								{post.older.title}
@@ -131,7 +131,7 @@ function PostPage() {
 						{post.newer && (
 							<LocalizedLink
 								to={`/posts/${post.newer.slug}`}
-								className="text-slate-600 hover:text-slate-900"
+								className="text-subtle hover:text-foreground"
 							>
 								{post.newer.title}
 								{" →"}

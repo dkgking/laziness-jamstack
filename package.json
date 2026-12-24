@@ -18,7 +18,8 @@
 		"validate:cms": "bun validate.js",
 		"deploy:cloudflare": "bun run build && bunx wrangler@4.151.3 deploy",
 		"test": "bun test src",
-		"verify": "bun run typecheck && bun run check && bun run i18n:check && bun run validate:cms && bun test src && bun run build"
+		"check:starter": "sh .laziness/check-starter.sh",
+		"verify": "bun run check:starter && bun run typecheck && bun run check && bun run i18n:check && bun run validate:cms && bun test src && bun run build"
 	},
 	"dependencies": {
 		"@content-collections/core": "^0.15.3",

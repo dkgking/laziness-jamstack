@@ -9,3 +9,6 @@ export const siteUrl = (
 /** A full URL for a root-absolute path ("/uploads/cover.png"). */
 export const absoluteUrl = (path: string) =>
 	/^https?:\/\//.test(path) ? path : `${siteUrl}${path}`;
+
+/** The footer's "Made with Laziness" line; set to false to take it away. */
+export const MADE_WITH_LAZINESS = true;

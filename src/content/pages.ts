@@ -55,20 +55,6 @@ export const site = defineCollection({
 	transform: (doc) => ({ ...doc, locale: localeOf(doc) }),
 });
 
-export const homePage = defineCollection({
-	name: "homePage",
-	directory: "content/pages",
-	include: "**/home.yaml",
-	parser: "yaml",
-	schema: z.object({
-		hero: z.object({ title: z.string(), text: optionalString() }),
-		latest: z.object({ title: z.string(), link: z.string() }),
-		authors: z.object({ title: z.string() }),
-		...seoFields,
-	}),
-	transform: (doc) => ({ ...doc, locale: localeOf(doc) }),
-});
-
 export const postsPage = defineCollection({
 	name: "postsPage",
 	directory: "content/pages",

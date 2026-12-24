@@ -28,7 +28,7 @@ The configs coexist: deploying to one host never needs another's file removed.
 1. Run `bun run verify` before deploying.
 2. Set **`VITE_SITE_URL`** (the site's public address, e.g. `https://blog.example.com`) in the host's build environment, or edit the fallback in `src/libs/site.ts`. hreflang links and `sitemap.xml` use it.
 3. CMS: set `backend.repo` in `public/admin/config.yml` to the real `owner/repo`. Editors sign in with a GitHub token by default; for an OAuth button see the `sveltia-cms` skill (an external proxy, since a static host runs no `/api/auth`).
-4. After deploying, check `/`, `/posts`, `/posts/hello-world`, a missing path (404 page, status 404), `/sitemap.xml`, and `/admin/`.
+4. After deploying, check `/`, each page of the site, a post's page if it has posts, a missing path (404 page, status 404), `/sitemap.xml`, and `/admin/`.
 
 ## In Web Studio
 

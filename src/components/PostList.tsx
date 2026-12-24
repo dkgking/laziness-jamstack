@@ -7,7 +7,7 @@ export function PostList({ posts }: { posts: readonly PostSummary[] }) {
 	const { i18n } = useLingui();
 
 	if (posts.length === 0) {
-		return <p className="text-slate-600">{i18n._("No posts yet.")}</p>;
+		return <p className="text-subtle">{i18n._("No posts yet.")}</p>;
 	}
 
 	return (
@@ -16,27 +16,25 @@ export function PostList({ posts }: { posts: readonly PostSummary[] }) {
 				<li
 					key={post.slug}
 					lang={post.locale}
-					className="border-b border-slate-200 pb-6"
+					className="border-b border-border pb-6"
 				>
 					<LocalizedLink
 						to={`/posts/${post.slug}`}
-						className="text-2xl font-semibold hover:text-slate-600"
+						className="text-2xl font-medium hover:text-subtle"
 					>
 						{post.title}
 					</LocalizedLink>
-					<p className="mt-1 text-sm text-slate-500">
+					<p className="mt-1 text-sm text-subtle">
 						{formatDate(i18n.locale, post.date)}
 						{" · "}
 						{post.author.name}
 						{post.draft && (
-							<span className="ml-2 rounded bg-amber-100 px-1.5 text-amber-800">
+							<span className="ml-2 rounded-full bg-muted px-2 text-foreground">
 								{i18n._("Draft")}
 							</span>
 						)}
 					</p>
-					{post.summary && (
-						<p className="mt-2 text-slate-700">{post.summary}</p>
-					)}
+					{post.summary && <p className="mt-2">{post.summary}</p>}
 				</li>
 			))}
 		</ul>

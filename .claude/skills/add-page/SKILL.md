@@ -84,7 +84,7 @@ File path → URL: `src/routes/{-$locale}/about.tsx` → `/about`, `src/routes/{
 ```tsx
 import { createFileRoute } from "@tanstack/react-router";
 import { AppLayout } from "#/layouts/AppLayout";
-import { seo } from "#/libs/seo";
+import { canonicalLink, seo } from "#/libs/seo";
 import { getAboutPage } from "#/server/pages";
 
 export const Route = createFileRoute("/{-$locale}/about")({
@@ -95,6 +95,7 @@ export const Route = createFileRoute("/{-$locale}/about")({
 			description: loaderData?.intro,
 			path: match.pathname,
 		}),
+		links: [canonicalLink(match.context.locale, "/about")],
 	}),
 	component: AboutPage,
 });
@@ -104,13 +105,13 @@ function AboutPage() {
 	return (
 		<AppLayout>
 			<div className="w-full">
-				<h1 className="text-4xl font-bold">{page.title}</h1>
-				{page.intro && <p className="mt-3 text-slate-600">{page.intro}</p>}
+				<h1 className="text-4xl">{page.title}</h1>
+				{page.intro && <p className="mt-3 text-subtle">{page.intro}</p>}
 				<ul className="mt-8 grid gap-4 sm:grid-cols-2">
 					{page.values.map((value) => (
-						<li key={value.title} className="rounded-lg border border-slate-200 p-4">
-							<h2 className="font-semibold">{value.title}</h2>
-							<p className="mt-1 text-slate-600">{value.body}</p>
+						<li key={value.title} className="rounded-card border border-border bg-card p-5">
+							<h2 className="font-medium">{value.title}</h2>
+							<p className="mt-1 text-subtle">{value.body}</p>
 						</li>
 					))}
 				</ul>
@@ -124,7 +125,7 @@ The string passed to `createFileRoute` must match the file path. The Vite plugin
 
 A page that lists a collection (posts, projects) loads it beside its own words, as `src/routes/{-$locale}/posts/index.tsx` does (see the `add-collection` skill). Throw `notFound()` from a server function when an item does not exist; the root `notFoundComponent` then renders with HTTP 404.
 
-`seo()` from `#/libs/seo` makes the title, description, Open Graph, and Twitter card tags, and leaves out any without a value. A page with its own picture passes `image` (a root-absolute path or a full URL); an article passes `type: "article"` and `publishedTime`. Set the site's name in `src/libs/site.ts`. Never write the `og:*` or `twitter:*` tags by hand.
+`seo()` from `#/libs/seo` makes the title, description, Open Graph, and Twitter card tags, and leaves out any without a value. A page with its own picture passes `image` (a root-absolute path or a full URL); an article passes `type: "article"` and `publishedTime`. The site's name is `name` in `content/settings/site.yaml`. Never write the `og:*` or `twitter:*` tags by hand.
 
 ## 6. Nav link (optional)
 

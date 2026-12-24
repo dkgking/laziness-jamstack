@@ -109,8 +109,8 @@ export const getProject = createServerFn({ method: "GET" })
 
 Return only what the page needs. For translated collections, reuse the fallback-to-default-locale logic from `pickTranslation` in `src/server/posts.ts`.
 
-## 5. Routes, sample content, verify
+## 5. Routes, entries, verify
 
 1. Add routes with the `add-page` skill (loader → server function, `lang={item.locale}` on the content element).
-2. Add at least one sample file per locale under `content/<name>/`.
-4. Run `bun run verify` (it validates the CMS config too).
+2. Add the entries the user gave under `content/<name>/` (one file each, per locale); never invent one. A collection with no entry builds: its list page shows its empty state.
+3. Run `bun run verify` (it validates the CMS config too).
